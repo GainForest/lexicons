@@ -88,6 +88,17 @@
           "type": "string",
           "maxGraphemes": 128,
           "description": "Genus of the candidate taxon."
+        },
+        "taxonRank": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["kingdom", "phylum", "class", "order", "family", "genus", "species"],
+          "description": "Taxonomic rank of the scientific name (not the position among candidates, which is 'rank')."
+        },
+        "vernacularName": {
+          "type": "string",
+          "maxGraphemes": 256,
+          "description": "Common name of the candidate taxon."
         }
       }
     },
@@ -416,6 +427,252 @@
           "type": "string",
           "maxGraphemes": 2048,
           "description": "Additional notes about the carbon estimation."
+        }
+      }
+    },
+    "soundShare": {
+      "type": "object",
+      "description": "How much of an audio recording one kind of sound takes up.",
+      "required": ["category"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["silence", "clipped", "voice", "anthropogenic", "domestic-animal", "rain", "wind", "wildlife", "hiss", "ambient", "bird", "insect", "frog"],
+          "description": "The kind of sound. silence: digital silence or dropout. clipped: overloaded samples. anthropogenic: vehicles, engines, machinery, music, tools. hiss: only the recorder's own noise floor. ambient: background sound that could not be attributed."
+        },
+        "share": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Share of the recording where this is the main sound (0-1000, where 1000 = 100.0%). The shares of one recording add up to 1000, give or take rounding. Omit for a category that is only reported as present."
+        },
+        "presence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Share of the recording where this sound is heard at all, whether or not it is the main one (0-1000, where 1000 = 100.0%)."
+        }
+      }
+    },
+    "soundTimeline": {
+      "type": "object",
+      "description": "The main sound of an audio recording, step by step from its start.",
+      "required": ["stepSeconds", "categories", "sequence"],
+      "properties": {
+        "stepSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Length of one step in seconds."
+        },
+        "categories": {
+          "type": "array",
+          "items": { "type": "string", "maxGraphemes": 64 },
+          "maxLength": 36,
+          "description": "The sound categories the sequence refers to, by position. Same values as soundShare.category."
+        },
+        "sequence": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "One character per step: the position of that step's main sound in 'categories', written 0-9 then a-z."
+        }
+      }
+    },
+    "audioQualityResult": {
+      "type": "object",
+      "description": "What an audio recording contains and how well it was recorded: how much is wildlife and how much is hiss, voice, wind, rain or engines. About the recording alone, never about other records.",
+      "required": ["sounds"],
+      "properties": {
+        "sounds": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#soundShare" },
+          "maxLength": 36,
+          "description": "Share of the recording per kind of sound."
+        },
+        "timeline": {
+          "type": "ref",
+          "ref": "#soundTimeline",
+          "description": "The main sound step by step."
+        },
+        "acousticScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How much usable wildlife sound the recording holds (0-1000, where 1000 = 100.0%)."
+        },
+        "technicalScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How well the recording was made, apart from what it contains (0-1000, where 1000 = 100.0%)."
+        },
+        "grade": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["excellent", "good", "fair", "poor"],
+          "description": "Overall grade of the recording."
+        },
+        "flags": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#qualityFlag" },
+          "maxLength": 50,
+          "description": "Technical problems found (e.g., clipping, dropouts, low battery)."
+        },
+        "measurements": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#derivedMeasurement" },
+          "maxLength": 50,
+          "description": "Signal measurements and acoustic indices behind the scores (e.g., signal-to-noise ratio, noise floor, ACI, NDSI)."
+        },
+        "totalDurationAnalyzedSeconds": {
+          "type": "string",
+          "maxGraphemes": 32,
+          "description": "Total audio duration analyzed in seconds."
+        },
+        "sampleHash": {
+          "type": "string",
+          "maxGraphemes": 128,
+          "description": "Hash of the decoded sample data (e.g., 'sha1:04b0...'), so identical audio is recognised under different records and file names."
+        },
+        "remarks": {
+          "type": "string",
+          "maxGraphemes": 2048,
+          "description": "Additional notes about the audio analysis."
+        }
+      }
+    },
+    "imageQualityResult": {
+      "type": "object",
+      "description": "An independent reading of what a photo shows and how good it is as evidence, made without seeing anything the uploader wrote. About the photo alone, never about other records.",
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#candidateTaxon" },
+          "maxLength": 20,
+          "description": "What the photo shows, as a ranked list of candidate taxa. Empty or omitted when no organism can be named."
+        },
+        "identifiableTo": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["none", "kingdom", "phylum", "class", "order", "family", "genus", "species"],
+          "description": "The finest taxonomic rank an expert could settle from this photo alone."
+        },
+        "nameAgreement": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["agrees", "close", "differs", "unnamed", "unchecked"],
+          "description": "Whether the name on the subject record fits what the photo shows. agrees: consistent down to the coarser of the two names. close: same family, different genus or species. differs: different family or above. unnamed: the record names nothing. unchecked: the record has only a common name. Omit when the photo could not be named."
+        },
+        "sharedRank": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["kingdom", "phylum", "class", "order", "family", "genus", "species"],
+          "description": "The finest rank at which the record's name and the photo agree."
+        },
+        "medium": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["camera-photo", "photo-of-screen", "photo-of-print", "screenshot", "illustration", "likely-generated"],
+          "description": "What kind of image this is. camera-photo: a direct photograph of a real scene."
+        },
+        "subject": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["animal", "plant", "fungus", "people", "built", "nothing", "other"],
+          "description": "The main subject. built: buildings, objects, vehicles, signs. nothing: a scene with no clear organism."
+        },
+        "setting": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["wild", "cultivated", "captive", "indoor", "unclear"],
+          "description": "Where the organism is. wild: growing or living freely. cultivated: potted, garden, crop or nursery. captive: zoo, pet, farm or held after capture."
+        },
+        "state": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["alive", "dead", "trace", "specimen", "unclear"],
+          "description": "The state of the organism. trace: tracks, scat, nest, feather, shell or burrow. specimen: pinned, pressed or preserved."
+        },
+        "part": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["whole", "leaf", "flower", "fruit", "bark", "seed", "other"],
+          "description": "The part of the organism shown."
+        },
+        "sizeClass": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["seedling", "sapling", "young-tree", "mature-tree", "not-a-tree"],
+          "description": "For a tree or woody plant, its size class."
+        },
+        "overlay": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["none", "watermark", "timestamp", "caption", "app-interface"],
+          "description": "Anything drawn over the picture."
+        },
+        "focus": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["sharp", "soft", "blurred"],
+          "description": "Focus on the main subject itself, not the background."
+        },
+        "organismCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many distinct individual organisms are clearly visible."
+        },
+        "subjectShare": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Share of the frame the main organism fills (0-1000, where 1000 = 100.0%)."
+        },
+        "technicalScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Sharpness, exposure, resolution and noise of the file (0-1000, where 1000 = 100.0%)."
+        },
+        "evidenceScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How far the photo lets an expert identify the organism (0-1000, where 1000 = 100.0%)."
+        },
+        "overallScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Technical and evidence scores combined (0-1000, where 1000 = 100.0%)."
+        },
+        "grade": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "knownValues": ["excellent", "good", "fair", "poor"],
+          "description": "Overall grade of the photo."
+        },
+        "flags": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#qualityFlag" },
+          "maxLength": 50,
+          "description": "Problems found with the photo."
+        },
+        "measurements": {
+          "type": "array",
+          "items": { "type": "ref", "ref": "#derivedMeasurement" },
+          "maxLength": 50,
+          "description": "Measurements of the file behind the scores (e.g., sharpness, brightness, contrast, noise)."
+        },
+        "perceptualHash": {
+          "type": "string",
+          "maxGraphemes": 128,
+          "description": "Perceptual hash of the image (e.g., 'phash:d24421bb4f3b9e2c'), so a near copy is recognised after resizing or re-encoding."
+        },
+        "remarks": {
+          "type": "string",
+          "maxGraphemes": 2048,
+          "description": "One or two sentences on what the photo shows."
         }
       }
     }

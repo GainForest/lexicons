@@ -123,7 +123,7 @@ Decentralized evaluator services for attaching structured, typed evaluation data
 
 | Lexicon | Type | Description |
 |---------|------|-------------|
-| `evaluator.defs` | defs | Shared types: subjectRef, methodInfo, candidateTaxon, qualityFlag, derivedMeasurement, and result types (speciesId, dataQuality, verification, classification, measurement) |
+| `evaluator.defs` | defs | Shared types: subjectRef, methodInfo, candidateTaxon, qualityFlag, derivedMeasurement, soundShare, soundTimeline, and result types (speciesId, dataQuality, verification, classification, measurement, bioacoustics, deforestation, carbonEstimation, audioQuality, imageQuality) |
 | `evaluator.service` | record | Declaration record (rkey `self`) registering an account as an evaluator with policies, supported types, and subject collections |
 | `evaluator.evaluation` | record | Evaluation result published by an evaluator — typed result union, confidence, method provenance, negation/supersedes versioning |
 | `evaluator.subscription` | record | User subscribes to an evaluator — published in user's own repo, with optional collection/type filters |
@@ -135,7 +135,9 @@ Decentralized evaluator services for attaching structured, typed evaluation data
 
 **Processing:** Evaluators watch the Jetstream firehose for subscriber records and matching subject collections, then publish evaluation records to their own repo.
 
-**Result types:** `speciesIdResult` (ranked candidate taxa), `dataQualityResult` (per-field quality flags), `verificationResult` (expert confirm/reject), `classificationResult` (generic categories), `measurementResult` (derived measurements).
+**Result types:** `speciesIdResult` (ranked candidate taxa), `dataQualityResult` (per-field quality flags), `verificationResult` (expert confirm/reject), `classificationResult` (generic categories), `measurementResult` (derived measurements), `bioacousticsResult` (species detections in audio), `deforestationResult` (land-use change), `carbonEstimationResult` (carbon stock or sequestration), `audioQualityResult` (what a recording contains and how well it was recorded), `imageQualityResult` (what a photo shows and how good it is as evidence).
+
+**Audio and image quality:** both describe one record on its own. `audioQualityResult` gives the share of a recording per kind of sound (`soundShare`: wildlife, hiss, voice, wind, rain, engines), the main sound second by second (`soundTimeline`), two scores, a grade, technical flags and the signal measurements behind them. `imageQualityResult` gives what the photo shows (`candidateTaxon`), whether that fits the name on the record, what kind of image it is, where and in what state the organism is, and technical and evidence scores. Anything that compares records with each other (copies, bursts, round rules) is left out on purpose.
 
 **Extending with new result types:**
 
