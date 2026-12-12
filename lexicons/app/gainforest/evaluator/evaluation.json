@@ -43,7 +43,9 @@
               "app.gainforest.evaluator.defs#measurementResult",
               "app.gainforest.evaluator.defs#bioacousticsResult",
               "app.gainforest.evaluator.defs#deforestationResult",
-              "app.gainforest.evaluator.defs#carbonEstimationResult"
+              "app.gainforest.evaluator.defs#carbonEstimationResult",
+              "app.gainforest.evaluator.defs#audioQualityResult",
+              "app.gainforest.evaluator.defs#imageQualityResult"
             ]
           },
           "confidence": {
