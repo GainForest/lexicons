@@ -90,7 +90,7 @@
               "ref": "app.gainforest.funding.defs#evidence",
               "description": "One fact's evidence."
             },
-            "description": "Where status, opens, deadline, recurring and countries were read."
+            "description": "Where status, opensAt, deadline, recurring and countries were read."
           },
           "checkedAt": {
             "type": "string",
