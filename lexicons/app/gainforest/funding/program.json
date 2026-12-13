@@ -1,0 +1,269 @@
+{
+  "lexicon": 1,
+  "id": "app.gainforest.funding.program",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A standing source of funding that organisations can apply to: who pays, for what, for whom, and what applying takes. Its rounds are app.gainforest.funding.call records. The funder can publish its own, or someone else can list it with evidence. The record key is a short readable name that never changes, and a later check updates the record in place.",
+      "record": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The programme's name, as the funder writes it.",
+            "maxGraphemes": 400,
+            "maxLength": 4000
+          },
+          "funder": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#organization",
+            "description": "The organisation that provides the money."
+          },
+          "administeredBy": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#organization",
+            "description": "The organisation that runs the calls for the funder, such as a country office."
+          },
+          "parent": {
+            "type": "string",
+            "description": "The umbrella programme this one belongs to, as a country programme belongs to its global one.",
+            "format": "at-uri"
+          },
+          "url": {
+            "type": "string",
+            "description": "The funder's main page for the programme.",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "string",
+            "description": "One or two sentences in the author's own words. Not a quote.",
+            "maxGraphemes": 1000,
+            "maxLength": 10000
+          },
+          "langs": {
+            "type": "array",
+            "maxLength": 3,
+            "items": {
+              "type": "string",
+              "description": "A BCP-47 language tag.",
+              "format": "language"
+            },
+            "description": "The language the summary and the other author-written texts are in."
+          },
+          "kind": {
+            "type": "string",
+            "description": "What is offered. partnership is paid work under contract, not a grant. Absent means grant.",
+            "maxGraphemes": 32,
+            "maxLength": 320,
+            "knownValues": [
+              "grant",
+              "partnership"
+            ]
+          },
+          "topics": {
+            "type": "array",
+            "maxLength": 30,
+            "items": {
+              "type": "string",
+              "description": "A kind of work.",
+              "maxGraphemes": 64,
+              "maxLength": 640,
+              "knownValues": [
+                "reforestation",
+                "agroforestry",
+                "natural-regeneration",
+                "mangroves",
+                "wetlands",
+                "grasslands",
+                "peatlands",
+                "coastal-marine",
+                "freshwater",
+                "species-conservation",
+                "protected-areas",
+                "community-conservation",
+                "sustainable-land-use",
+                "urban-nature",
+                "research"
+              ]
+            },
+            "description": "The work it supports, as classified by the author. More values may be used."
+          },
+          "applicantTypes": {
+            "type": "array",
+            "maxLength": 20,
+            "items": {
+              "type": "string",
+              "description": "A kind of applicant.",
+              "maxGraphemes": 64,
+              "maxLength": 640,
+              "knownValues": [
+                "ngo",
+                "community-group",
+                "indigenous-organization",
+                "research-institution",
+                "individual",
+                "government",
+                "social-enterprise",
+                "company"
+              ]
+            },
+            "description": "Who can apply, in these categories. Absent means the pages read do not say."
+          },
+          "geography": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#geography",
+            "description": "Where projects can be. Absent means the pages read do not say."
+          },
+          "access": {
+            "type": "string",
+            "description": "How an applicant reaches the money. direct: apply to an open call. intermediary: apply to a partner, not the funder. invitation-only: the funder picks.",
+            "maxGraphemes": 32,
+            "maxLength": 320,
+            "knownValues": [
+              "direct",
+              "intermediary",
+              "invitation-only",
+              "unspecified"
+            ]
+          },
+          "window": {
+            "type": "string",
+            "description": "fixed: rounds with deadlines. rolling: apply any time.",
+            "maxGraphemes": 32,
+            "maxLength": 320,
+            "knownValues": [
+              "fixed",
+              "rolling",
+              "unspecified"
+            ]
+          },
+          "amount": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#amount",
+            "description": "The size of one grant."
+          },
+          "pool": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#pool",
+            "description": "The total shared by all the grants."
+          },
+          "coFinanceRequired": {
+            "type": "boolean",
+            "description": "Whether the applicant must bring part of the cost. Absent means the funder does not say."
+          },
+          "coFinance": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#coFinance",
+            "description": "How much it must bring."
+          },
+          "consortiumRequired": {
+            "type": "boolean",
+            "description": "Whether applicants must apply as a group of organisations."
+          },
+          "fiscalSponsor": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#fiscalSponsor",
+            "description": "Whether a group may apply through an organisation that holds the money for it."
+          },
+          "applicationLanguages": {
+            "type": "array",
+            "maxLength": 30,
+            "items": {
+              "type": "string",
+              "description": "A BCP-47 language tag.",
+              "format": "language"
+            },
+            "description": "The languages the funder takes applications in. Absent means the pages read do not say. Not the language of this record, which is langs."
+          },
+          "reporting": {
+            "type": "string",
+            "description": "What the funder asks grantees to report, in the author's words.",
+            "maxGraphemes": 1000,
+            "maxLength": 10000
+          },
+          "effort": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#effort",
+            "description": "What applying takes."
+          },
+          "eligibility": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "ref",
+              "ref": "app.gainforest.funding.defs#eligibilityRule",
+              "description": "One rule."
+            },
+            "description": "The rules that can rule an applicant out."
+          },
+          "documents": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "description": "One document, in the author's words.",
+              "maxGraphemes": 600,
+              "maxLength": 6000
+            },
+            "description": "The documents asked for at the first step."
+          },
+          "afterAward": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#afterAward",
+            "description": "What a grantee must do after the award."
+          },
+          "requirementsCheckedAt": {
+            "type": "string",
+            "description": "The day the pages were read for eligibility, documents, steps, co-funding and duties. Absent means not read for these yet, so a missing one is unknown, not none. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+            "format": "datetime"
+          },
+          "odds": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#odds",
+            "description": "How many applications were funded."
+          },
+          "pastGrants": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#pastGrants",
+            "description": "Who it funded before."
+          },
+          "evidence": {
+            "type": "array",
+            "maxLength": 200,
+            "items": {
+              "type": "ref",
+              "ref": "app.gainforest.funding.defs#evidence",
+              "description": "One fact's evidence."
+            },
+            "description": "Where each stated fact was read. Several entries may support one field, in order."
+          },
+          "checkedAt": {
+            "type": "string",
+            "description": "The oldest evidence date: every fact here was read on or after this day. A funder that publishes its own programme sets the day it last confirmed the record. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+            "format": "datetime"
+          },
+          "source": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#source",
+            "description": "Credit, when the record was made from someone else's open data."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When this record was first written.",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "name",
+          "funder",
+          "url",
+          "access",
+          "window",
+          "checkedAt",
+          "createdAt"
+        ]
+      }
+    }
+  }
+}

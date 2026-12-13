@@ -28,7 +28,7 @@ lexicons/
       common/           # Shared definitions (blobs, images, URIs)
       dwc/              # Darwin Core biodiversity records
       evaluator/        # Decentralized evaluator services
-      funding/          # Funding and donation configuration records
+      funding/          # Donation configuration, and outside funding programmes and their calls
       gbif/             # GBIF-aligned dataset records
       link/             # Wallet and identity link records
       organization/     # Organization-related schemas
@@ -101,9 +101,12 @@ Darwin Core (DwC) aligned biodiversity records following the [TDWG Simple Darwin
 
 ### `app.gainforest.funding`
 
-Funding and donation configuration records:
+Donation configuration, and outside funding that organisations can apply to:
 
 - `funding.config` - Donation settings for a record, including receiving wallet reference, fundraising goal, and donation limits
+- `funding.program` - A standing source of outside funding that organisations can apply to: who pays, for what, for whom, and what applying takes. Each stated fact carries the page it was read from, the exact words and the day. The record key is a short readable name
+- `funding.call` - One round of applications to a programme, with its status, opening day and deadline. A round is never reused for the next one
+- `funding.defs` - Shared parts of the two: evidence, amount, geography, eligibility rule, deadline, and the credit for records made from someone else's open data
 
 ### `app.gainforest.gbif`
 
