@@ -1,0 +1,795 @@
+{
+  "lexicon": 1,
+  "id": "app.gainforest.funding.defs",
+  "defs": {
+    "organization": {
+      "type": "object",
+      "description": "An organisation named in a listing: the funder, or whoever runs the call for it.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The organisation's name.",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "url": {
+          "type": "string",
+          "description": "The organisation's website.",
+          "format": "uri"
+        },
+        "did": {
+          "type": "string",
+          "description": "The organisation's own account on the network, when it has one.",
+          "format": "did"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Where a fact was read. A listing written by someone other than the funder carries one for each fact the funder states.",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "The fact this supports, by its field name in the record. An eligibility rule carries its own evidence and needs no field name.",
+          "maxGraphemes": 64,
+          "maxLength": 640,
+          "knownValues": [
+            "administeredBy",
+            "applicantTypes",
+            "geography",
+            "places",
+            "access",
+            "window",
+            "amount",
+            "pool",
+            "coFinanceRequired",
+            "consortiumRequired",
+            "fiscalSponsor",
+            "applicationLanguages",
+            "reporting",
+            "effort",
+            "coFinance",
+            "afterAward",
+            "documents",
+            "odds",
+            "pastGrants",
+            "status",
+            "opensAt",
+            "deadline",
+            "recurring",
+            "countries"
+          ]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "The page the fact was read from: the funder's, or the organisation's that runs the programme.",
+          "format": "uri"
+        },
+        "quote": {
+          "type": "string",
+          "description": "The exact words on that page that state the fact. They are the funder's words: keep them short and always show the link.",
+          "maxGraphemes": 2000,
+          "maxLength": 20000
+        },
+        "checkedAt": {
+          "type": "string",
+          "description": "The last day the page was read and these words were found. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+          "format": "datetime"
+        },
+        "method": {
+          "type": "string",
+          "description": "How it was read: by fetching the page, from the funder's API, in a browser as a person sees it, or by a person.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "page",
+            "api",
+            "browser",
+            "human"
+          ]
+        }
+      },
+      "required": [
+        "sourceUrl",
+        "quote",
+        "checkedAt"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "description": "Credit for a record made from someone else's open data.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Who to credit, as they ask to be credited.",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "uri": {
+          "type": "string",
+          "description": "Their page for this listing.",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX identifier of the licence the data came under.",
+          "maxGraphemes": 64,
+          "maxLength": 640
+        },
+        "retrievedAt": {
+          "type": "string",
+          "description": "When their data was read.",
+          "format": "datetime"
+        },
+        "changes": {
+          "type": "string",
+          "description": "What was changed from their data, in a sentence.",
+          "maxGraphemes": 1000,
+          "maxLength": 10000
+        }
+      },
+      "required": [
+        "name",
+        "uri",
+        "license",
+        "retrievedAt"
+      ]
+    },
+    "amount": {
+      "type": "object",
+      "description": "The size of one grant, in the funder's currency. An absent bound was not stated.",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "maxGraphemes": 3,
+          "maxLength": 30
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The smallest grant, in whole units of the currency."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The largest grant, in whole units of the currency."
+        },
+        "typical": {
+          "type": "boolean",
+          "description": "True when the funder gives a usual range, not hard limits."
+        },
+        "maxExclusive": {
+          "type": "boolean",
+          "description": "True when the funder says less than the maximum, not up to it."
+        },
+        "per": {
+          "type": "string",
+          "description": "Set to year when the amount is per year, not per grant.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "year"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "description": "Set when the funder pays per unit of work, not per grant.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "tree",
+            "hectare"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "A qualifier from the same quote, in the author's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "currency"
+      ]
+    },
+    "pool": {
+      "type": "object",
+      "description": "The total shared by all the grants of a round, a year or the whole programme. Not one grant's size.",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "maxGraphemes": 3,
+          "maxLength": 30
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The total, in whole units of the currency."
+        },
+        "period": {
+          "type": "string",
+          "description": "What the total covers.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "round",
+            "year",
+            "biennium",
+            "programme"
+          ]
+        },
+        "qualifier": {
+          "type": "string",
+          "description": "How firm the total is.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "up-to",
+            "about",
+            "planned"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "The funder's name for the pool.",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "note": {
+          "type": "string",
+          "description": "A qualifier, in the author's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "currency",
+        "value",
+        "period"
+      ]
+    },
+    "geographyPart": {
+      "type": "object",
+      "description": "A country the funder takes only part of.",
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "ISO 3166-1 alpha-2 country code."
+        },
+        "part": {
+          "type": "string",
+          "description": "The part it takes, worded to follow the word Only.",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "country",
+        "part"
+      ]
+    },
+    "geography": {
+      "type": "object",
+      "description": "Where projects can be.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "description": "global: anywhere. countries: the listed countries. regions: a group the funder names, where a country is only maybe covered unless whole or named says so.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "global",
+            "countries",
+            "regions"
+          ]
+        },
+        "countries": {
+          "type": "array",
+          "maxLength": 250,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "ISO 3166-1 alpha-2 country code."
+          },
+          "description": "Every country covered, when scope is countries."
+        },
+        "regions": {
+          "type": "array",
+          "maxLength": 20,
+          "items": {
+            "type": "string",
+            "description": "A broad region.",
+            "maxGraphemes": 64,
+            "maxLength": 640,
+            "knownValues": [
+              "africa",
+              "asia",
+              "europe",
+              "latin-america-caribbean",
+              "middle-east",
+              "north-america",
+              "oceania"
+            ]
+          },
+          "description": "Broad regions the group reaches, for filtering."
+        },
+        "label": {
+          "type": "string",
+          "description": "The funder's own name for the area or group.",
+          "maxGraphemes": 400,
+          "maxLength": 4000
+        },
+        "lists": {
+          "type": "array",
+          "maxLength": 10,
+          "items": {
+            "type": "string",
+            "description": "Identifier of an official country list.",
+            "maxGraphemes": 80,
+            "maxLength": 800
+          },
+          "description": "The official country lists the funder points to, such as dac-oda-recipients. countries holds every country on them."
+        },
+        "parts": {
+          "type": "array",
+          "maxLength": 250,
+          "items": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#geographyPart",
+            "description": "One country taken in part."
+          },
+          "description": "Countries the funder takes only part of."
+        },
+        "whole": {
+          "type": "boolean",
+          "description": "True when the funder takes every country of the regions, or when the label still means all of each listed country."
+        },
+        "wholeRegions": {
+          "type": "array",
+          "maxLength": 20,
+          "items": {
+            "type": "string",
+            "description": "A broad region.",
+            "maxGraphemes": 64,
+            "maxLength": 640,
+            "knownValues": [
+              "africa",
+              "asia",
+              "europe",
+              "latin-america-caribbean",
+              "middle-east",
+              "north-america",
+              "oceania"
+            ]
+          },
+          "description": "The regions the funder takes every country of, when that holds for some regions only."
+        },
+        "areas": {
+          "type": "array",
+          "maxLength": 50,
+          "items": {
+            "type": "string",
+            "description": "A place name for filters.",
+            "maxGraphemes": 64,
+            "maxLength": 640
+          },
+          "description": "The widest place the group can mean. A country in it is only maybe covered."
+        },
+        "named": {
+          "type": "array",
+          "maxLength": 250,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "ISO 3166-1 alpha-2 country code."
+          },
+          "description": "Countries the funder names outright beside its group: covered, not maybe."
+        },
+        "except": {
+          "type": "array",
+          "maxLength": 250,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "ISO 3166-1 alpha-2 country code."
+          },
+          "description": "Countries the funder says it does not take."
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    },
+    "money": {
+      "type": "object",
+      "description": "A sum of money.",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The sum, in whole units of the currency."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "maxGraphemes": 3,
+          "maxLength": 30
+        }
+      },
+      "required": [
+        "value",
+        "currency"
+      ]
+    },
+    "coFinance": {
+      "type": "object",
+      "description": "How much of the cost the applicant must bring.",
+      "properties": {
+        "minShare": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The smallest share the applicant brings, in hundredths of a percent: 2500 is 25%."
+        },
+        "ratio": {
+          "type": "string",
+          "description": "The ratio as the funder states it, such as 1:1.",
+          "maxGraphemes": 32,
+          "maxLength": 320
+        },
+        "minAmount": {
+          "type": "ref",
+          "ref": "app.gainforest.funding.defs#money",
+          "description": "A fixed sum the applicant must bring."
+        },
+        "inKind": {
+          "type": "boolean",
+          "description": "True when work or goods count towards it."
+        },
+        "appliesTo": {
+          "type": "string",
+          "description": "Who it applies to, when the funder limits it.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        }
+      }
+    },
+    "fiscalSponsor": {
+      "type": "object",
+      "description": "Whether a group may apply through another organisation that holds the money for it.",
+      "properties": {
+        "stance": {
+          "type": "string",
+          "description": "What the funder says about it.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "accepted",
+            "refused",
+            "discouraged"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "A condition, in the author's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "stance"
+      ]
+    },
+    "effortStep": {
+      "type": "object",
+      "description": "One stage of applying.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The stage, in the author's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        },
+        "dueOn": {
+          "type": "string",
+          "description": "When it is due in the current or next round, when the funder dates it. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "effort": {
+      "type": "object",
+      "description": "What applying takes.",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "maxLength": 30,
+          "items": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#effortStep",
+            "description": "One stage."
+          },
+          "description": "The submission and review stages, in order."
+        },
+        "moreAfter": {
+          "type": "boolean",
+          "description": "True when more stages follow that the funder does not describe."
+        }
+      },
+      "required": [
+        "steps"
+      ]
+    },
+    "revenueRange": {
+      "type": "object",
+      "description": "A yearly revenue or budget the applicant must be within.",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "maxGraphemes": 3,
+          "maxLength": 30
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lower bound, whole units."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Upper bound, whole units."
+        },
+        "basis": {
+          "type": "string",
+          "description": "What is measured.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "revenue",
+            "budget",
+            "expenditure"
+          ]
+        },
+        "averageYears": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The number of years it is averaged over."
+        }
+      },
+      "required": [
+        "currency",
+        "basis"
+      ]
+    },
+    "requestCap": {
+      "type": "object",
+      "description": "The largest request, as a share of the applicant's own size.",
+      "properties": {
+        "share": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In hundredths of a percent: 2500 is 25%."
+        },
+        "of": {
+          "type": "string",
+          "description": "What it is a share of.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "revenue",
+            "budget"
+          ]
+        }
+      },
+      "required": [
+        "share",
+        "of"
+      ]
+    },
+    "eligibilityRule": {
+      "type": "object",
+      "description": "One rule that can rule an applicant out, phrased so that meeting it qualifies.",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "The rule, in the author's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        },
+        "kind": {
+          "type": "string",
+          "description": "What the rule is about.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "legal",
+            "track-record",
+            "finances",
+            "capacity",
+            "project",
+            "other"
+          ]
+        },
+        "minYears": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The fewest years the applicant must have operated."
+        },
+        "revenue": {
+          "type": "ref",
+          "ref": "app.gainforest.funding.defs#revenueRange",
+          "description": "The yearly revenue or budget it must be within."
+        },
+        "requestCap": {
+          "type": "ref",
+          "ref": "app.gainforest.funding.defs#requestCap",
+          "description": "The largest request it may make."
+        },
+        "evidence": {
+          "type": "ref",
+          "ref": "app.gainforest.funding.defs#evidence",
+          "description": "Where the rule was read."
+        }
+      },
+      "required": [
+        "rule",
+        "kind"
+      ]
+    },
+    "afterAward": {
+      "type": "object",
+      "description": "What a grantee must do after the award. An absent duty was not stated.",
+      "properties": {
+        "reports": {
+          "type": "string",
+          "description": "How often it reports.",
+          "maxGraphemes": 32,
+          "maxLength": 320,
+          "knownValues": [
+            "final",
+            "interim-and-final",
+            "yearly",
+            "twice-yearly",
+            "quarterly",
+            "other",
+            "unspecified"
+          ]
+        },
+        "audit": {
+          "type": "boolean",
+          "description": "True when an audit is asked for."
+        },
+        "siteVisits": {
+          "type": "boolean",
+          "description": "True when the funder visits."
+        },
+        "training": {
+          "type": "boolean",
+          "description": "True when training or events are required."
+        }
+      }
+    },
+    "odds": {
+      "type": "object",
+      "description": "How many applications the funder says it funded.",
+      "properties": {
+        "funded": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Applications funded."
+        },
+        "applied": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Applications received."
+        },
+        "period": {
+          "type": "string",
+          "description": "The round or period, as the funder names it.",
+          "maxGraphemes": 200,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "funded",
+        "applied",
+        "period"
+      ]
+    },
+    "pastGrantee": {
+      "type": "object",
+      "description": "An organisation the funder says it funded.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name.",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "ISO 3166-1 alpha-2 country code."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "pastGrants": {
+      "type": "object",
+      "description": "Who the programme funded before, from the funder's own list. A record of past rounds, never a rule.",
+      "properties": {
+        "period": {
+          "type": "string",
+          "description": "The period the list covers.",
+          "maxGraphemes": 200,
+          "maxLength": 2000
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many grants the list has."
+        },
+        "examples": {
+          "type": "array",
+          "maxLength": 20,
+          "items": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#pastGrantee",
+            "description": "One grantee."
+          },
+          "description": "A few of them."
+        }
+      }
+    },
+    "deadline": {
+      "type": "object",
+      "description": "A deadline as the funder states it. Filled in only when the funder gives the day with its year.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "The day, as YYYY-MM-DD.",
+          "maxGraphemes": 10,
+          "maxLength": 100
+        },
+        "time": {
+          "type": "string",
+          "description": "The cutoff time as HH:MM, when the funder states one.",
+          "maxGraphemes": 5,
+          "maxLength": 50
+        },
+        "timezone": {
+          "type": "string",
+          "description": "The time zone of the cutoff: an IANA name where it could be mapped, otherwise the funder's own abbreviation.",
+          "maxGraphemes": 64,
+          "maxLength": 640
+        },
+        "text": {
+          "type": "string",
+          "description": "The deadline in the funder's words.",
+          "maxGraphemes": 600,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "date",
+        "text"
+      ]
+    }
+  }
+}

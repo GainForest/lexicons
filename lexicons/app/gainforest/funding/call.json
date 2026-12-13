@@ -1,0 +1,122 @@
+{
+  "lexicon": 1,
+  "id": "app.gainforest.funding.call",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "One round of applications to a programme. A round is never reused for the next one, so past rounds stay as a record of when a programme opened and closed. The status is as of checkedAt: a reader treats a call as closed once closesAt has passed.",
+      "record": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "description": "The programme this round belongs to.",
+            "format": "at-uri"
+          },
+          "label": {
+            "type": "string",
+            "description": "The call's name, as the funder writes it.",
+            "maxGraphemes": 400,
+            "maxLength": 4000
+          },
+          "url": {
+            "type": "string",
+            "description": "The funder's page for this call.",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "description": "Whether it takes applications, as of checkedAt.",
+            "maxGraphemes": 32,
+            "maxLength": 320,
+            "knownValues": [
+              "upcoming",
+              "open",
+              "closed",
+              "suspended",
+              "unknown"
+            ]
+          },
+          "opensAt": {
+            "type": "string",
+            "description": "The day the call opens, only when the funder states it with its year. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+            "format": "datetime"
+          },
+          "deadline": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#deadline",
+            "description": "The deadline as stated. Show this to people."
+          },
+          "closesAt": {
+            "type": "string",
+            "description": "For sorting and filtering only, worked out from deadline: the stated moment when the funder gives a time and a zone, otherwise the last second of the stated day in UTC. Absent when there is no deadline.",
+            "format": "datetime"
+          },
+          "expected": {
+            "type": "string",
+            "description": "When the funder expects an upcoming call to open, in its own words.",
+            "maxGraphemes": 300,
+            "maxLength": 3000
+          },
+          "recurring": {
+            "type": "string",
+            "description": "Dates the funder gives without a year, in the author's words. Never turned into a date.",
+            "maxGraphemes": 600,
+            "maxLength": 6000
+          },
+          "note": {
+            "type": "string",
+            "description": "A condition the funder puts on the call, in the author's words.",
+            "maxGraphemes": 600,
+            "maxLength": 6000
+          },
+          "countries": {
+            "type": "array",
+            "maxLength": 250,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "description": "ISO 3166-1 alpha-2 country code."
+            },
+            "description": "The countries this call takes projects from, when narrower than the programme's. Absent means all of the programme's."
+          },
+          "evidence": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "ref",
+              "ref": "app.gainforest.funding.defs#evidence",
+              "description": "One fact's evidence."
+            },
+            "description": "Where status, opensAt, deadline, recurring and countries were read."
+          },
+          "checkedAt": {
+            "type": "string",
+            "description": "The day the status was last read. A calendar day, written as a datetime at midnight UTC because the protocol has no date type. Only the date part counts.",
+            "format": "datetime"
+          },
+          "source": {
+            "type": "ref",
+            "ref": "app.gainforest.funding.defs#source",
+            "description": "Credit, when the record was made from someone else's open data."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When this record was first written.",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "program",
+          "label",
+          "url",
+          "status",
+          "checkedAt",
+          "createdAt"
+        ]
+      }
+    }
+  }
+}
